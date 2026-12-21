@@ -1,0 +1,15 @@
+name: Build Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --target Burst_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Burst-VST3-Windows
+          path: build/Burst_artefacts/Release/VST3/Burst.vst3
