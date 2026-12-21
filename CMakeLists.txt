@@ -24,10 +24,10 @@ juce_add_plugin(Burst
     VST3_CATEGORIES Fx Distortion)
 
 target_sources(Burst PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h)
+    PluginProcessor.cpp
+    PluginProcessor.h
+    PluginEditor.cpp
+    PluginEditor.h)
 
 target_compile_definitions(Burst PUBLIC
     JUCE_WEB_BROWSER=0
